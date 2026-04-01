@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "admin123",
+    "role": "admin",
+    "name": "Admin User",
+    "email": "admin@ckfinance.com"
+  },
+  {
+    "id": 2,
+    "username": "customer1",
+    "password": "cust123",
+    "role": "customer",
+    "name": "Rahul Sharma",
+    "email": "rahul@example.com",
+    "phone": "9876543210",
+    "accountNo": "CKF00100001",
+    "balance": 150000,
+    "creditScore": 742
+  },
+  {
+    "id": 3,
+    "username": "customer2",
+    "password": "cust456",
+    "role": "customer",
+    "name": "Priya Verma",
+    "email": "priya@example.com",
+    "phone": "9876543211",
+    "accountNo": "CKF00100002",
+    "balance": 85000,
+    "creditScore": 680
+  }
+]

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Credit Score Analysis – CK Finance Admin</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="nav-logo-icon">CK</div>
+      <div class="nav-logo-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem">CK <span style="color:var(--accent)">Finance</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">Main</div>
+      <button class="sidebar-link" onclick="location.href='dashboard.html'"><i class="fas fa-th-large"></i> Dashboard</button>
+      <button class="sidebar-link" onclick="location.href='loans.html'"><i class="fas fa-file-invoice-dollar"></i> Loan Management</button>
+      <button class="sidebar-link active"><i class="fas fa-chart-bar"></i> Credit Analysis</button>
+      <div class="sidebar-section-title">System</div>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+        <div><div class="sidebar-user-name" id="sidebarName">Admin</div><div class="sidebar-user-role">Administrator</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div class="dash-topbar-title"><i class="fas fa-chart-bar" style="color:var(--accent)"></i> &nbsp;Credit Score Analysis</div>
+      <div class="dash-topbar-actions">
+        <a href="../index.html" class="btn btn-outline btn-sm"><i class="fas fa-home"></i> Home</a>
+      </div>
+    </div>
+    <div class="dash-content">
+      <!-- Risk Summary -->
+      <div class="kpi-grid" style="margin-bottom:28px">
+        <div class="kpi-card green"><div class="kpi-label">Low Risk</div><div class="kpi-value" id="lowRisk">—</div><div class="kpi-sub">Score ≥ 750</div><div class="kpi-icon"><i class="fas fa-shield"></i></div></div>
+        <div class="kpi-card gold"><div class="kpi-label">Medium Risk</div><div class="kpi-value" id="medRisk">—</div><div class="kpi-sub">Score 650–749</div><div class="kpi-icon"><i class="fas fa-triangle-exclamation"></i></div></div>
+        <div class="kpi-card red"><div class="kpi-label">High Risk</div><div class="kpi-value" id="highRisk">—</div><div class="kpi-sub">Score &lt; 650</div><div class="kpi-icon"><i class="fas fa-skull"></i></div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Avg. Score</div><div class="kpi-value" id="avgScore">—</div><div class="kpi-sub">Portfolio average</div><div class="kpi-icon"><i class="fas fa-star"></i></div></div>
+      </div>
+
+      <!-- Charts + Table -->
+      <div class="charts-grid" style="margin-bottom:24px">
+        <div class="chart-card">
+          <div class="chart-title"><i class="fas fa-chart-pie" style="color:var(--accent)"></i> Risk Distribution</div>
+          <div class="chart-container"><canvas id="riskPie"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><i class="fas fa-chart-bar" style="color:var(--info)"></i> Credit Score by Applicant</div>
+          <div class="chart-container"><canvas id="scoreBar"></canvas></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title" style="margin-bottom:20px"><i class="fas fa-users" style="color:var(--accent)"></i> Applicant Credit Profiles</div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Loan ID</th><th>Customer</th><th>Loan Type</th><th>Amount</th><th>Credit Score</th><th>Risk Level</th><th>Status</th></tr></thead>
+            <tbody id="creditBody"><tr><td colspan="7" style="text-align:center;padding:40px"><div class="spinner" style="margin:0 auto"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+requireAuth('admin');
+const user = getUser();
+if(user){ document.getElementById('sidebarName').textContent=user.name; document.getElementById('sidebarAvatar').textContent=user.name[0]; }
+
+async function loadCredit() {
+  const data = await apiGet('/api/admin/credit-scores');
+  const low = data.filter(d=>d.risk==='Low').length;
+  const med = data.filter(d=>d.risk==='Medium').length;
+  const high = data.filter(d=>d.risk==='High').length;
+  const avg = Math.round(data.reduce((s,d)=>s+d.creditScore,0)/data.length);
+  document.getElementById('lowRisk').textContent=low;
+  document.getElementById('medRisk').textContent=med;
+  document.getElementById('highRisk').textContent=high;
+  document.getElementById('avgScore').textContent=avg;
+
+  const OPTS = { plugins:{legend:{labels:{color:'#94a3b8',font:{family:'Inter'}}}}, animation:{duration:1000} };
+
+  new Chart(document.getElementById('riskPie'),{
+    type:'pie',
+    data:{labels:['Low Risk','Medium Risk','High Risk'],datasets:[{data:[low,med,high],backgroundColor:['rgba(34,197,94,0.8)','rgba(245,158,11,0.8)','rgba(239,68,68,0.8)'],borderColor:['#22c55e','#f59e0b','#ef4444'],borderWidth:2}]},
+    options:{...OPTS,plugins:{...OPTS.plugins,legend:{...OPTS.plugins.legend,position:'bottom'}},scales:{}}
+  });
+
+  new Chart(document.getElementById('scoreBar'),{
+    type:'bar',
+    data:{
+      labels:data.map(d=>d.customerName.split(' ')[0]),
+      datasets:[{
+        label:'Credit Score',
+        data:data.map(d=>d.creditScore),
+        backgroundColor:data.map(d=>d.creditScore>=750?'rgba(34,197,94,0.7)':d.creditScore>=650?'rgba(245,158,11,0.7)':'rgba(239,68,68,0.7)'),
+        borderColor:data.map(d=>d.creditScore>=750?'#22c55e':d.creditScore>=650?'#f59e0b':'#ef4444'),
+        borderWidth:2,borderRadius:8,borderSkipped:false
+      }]
+    },
+    options:{...OPTS,
+      plugins:{...OPTS.plugins,legend:{display:false}},
+      scales:{
+        x:{ticks:{color:'#64748b',font:{family:'Inter'}},grid:{color:'rgba(255,255,255,0.05)'}},
+        y:{ticks:{color:'#64748b',font:{family:'Inter'}},grid:{color:'rgba(255,255,255,0.05)'},min:500,max:850}
+      }
+    }
+  });
+
+  document.getElementById('creditBody').innerHTML = data.map(d=>`
+    <tr>
+      <td><strong>${d.id}</strong></td>
+      <td>${d.customerName}</td>
+      <td>${d.loanType}</td>
+      <td>₹${d.amount.toLocaleString('en-IN')}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-weight:700;font-size:1rem;color:${d.creditScore>=750?'var(--success)':d.creditScore>=650?'var(--warning)':'var(--danger)'}">${d.creditScore}</span>
+          <div style="flex:1;max-width:80px">
+            <div class="progress"><div class="progress-bar" style="width:${((d.creditScore-300)/550*100).toFixed(0)}%;background:${d.creditScore>=750?'var(--success)':d.creditScore>=650?'var(--warning)':'var(--danger)'}"></div></div>
+          </div>
+        </div>
+      </td>
+      <td><span class="badge badge-${d.risk==='Low'?'success':d.risk==='Medium'?'warning':'danger'}">${d.risk} Risk</span></td>
+      <td><span class="badge badge-${d.status==='approved'?'success':d.status==='rejected'?'danger':'warning'}">${d.status}</span></td>
+    </tr>`).join('');
+}
+
+loadCredit();
+</script>
+</body>
+</html>

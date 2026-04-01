@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Customer Dashboard – CK Finance</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="nav-logo-icon">CK</div>
+      <div class="nav-logo-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem">CK <span style="color:var(--accent)">Finance</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">My Account</div>
+      <button class="sidebar-link active"><i class="fas fa-th-large"></i> Dashboard</button>
+      <button class="sidebar-link" onclick="location.href='apply-loan.html'"><i class="fas fa-hand-holding-dollar"></i> Apply for Loan</button>
+      <button class="sidebar-link" onclick="location.href='emi-calc.html'"><i class="fas fa-calculator"></i> EMI Calculator</button>
+      <button class="sidebar-link" onclick="location.href='account.html'"><i class="fas fa-piggy-bank"></i> My Account / FD</button>
+      <div class="sidebar-section-title">More</div>
+      <button class="sidebar-link" onclick="location.href='../index.html'"><i class="fas fa-home"></i> Home</button>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+        <div><div class="sidebar-user-name" id="sidebarName">Customer</div><div class="sidebar-user-role">Account Holder</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div>
+        <div class="dash-topbar-title" id="welcomeMsg">Welcome back! 👋</div>
+        <div style="font-size:0.78rem;color:var(--text-muted)" id="dateDisplay"></div>
+      </div>
+      <div class="dash-topbar-actions">
+        <a href="apply-loan.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Apply for Loan</a>
+      </div>
+    </div>
+
+    <div class="dash-content">
+      <!-- Profile Overview -->
+      <div style="background:linear-gradient(135deg,rgba(36,86,164,0.3),rgba(244,160,36,0.1));border:1px solid rgba(244,160,36,0.2);border-radius:var(--radius-lg);padding:28px;margin-bottom:28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+        <div style="width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--primary-light),var(--accent));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#fff;font-family:'Outfit',sans-serif" id="bigAvatar">U</div>
+        <div style="flex:1">
+          <div style="font-size:1.4rem;font-weight:700;font-family:'Outfit',sans-serif" id="profileName">—</div>
+          <div style="color:var(--text-muted);font-size:0.85rem" id="profileEmail">—</div>
+          <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
+            <span style="font-size:0.8rem;color:var(--text-muted)"><i class="fas fa-id-card" style="color:var(--accent)"></i> &nbsp;<span id="profileAccNo">—</span></span>
+            <span style="font-size:0.8rem;color:var(--text-muted)"><i class="fas fa-phone" style="color:var(--accent)"></i> &nbsp;<span id="profilePhone">—</span></span>
+          </div>
+        </div>
+        <div style="text-align:center;padding:16px 24px;background:rgba(255,255,255,0.05);border-radius:12px">
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Credit Score</div>
+          <div style="font-size:2rem;font-weight:800;font-family:'Outfit',sans-serif" id="creditScore">—</div>
+          <div style="font-size:0.72rem" id="creditLabel">—</div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card gold"><div class="kpi-label">Account Balance</div><div class="kpi-value" id="balance">—</div><div class="kpi-sub">Savings account</div><div class="kpi-icon"><i class="fas fa-wallet"></i></div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Total Loans</div><div class="kpi-value" id="totalLoans">—</div><div class="kpi-sub">My applications</div><div class="kpi-icon"><i class="fas fa-file"></i></div></div>
+        <div class="kpi-card green"><div class="kpi-label">Approved</div><div class="kpi-value" id="approvedLoans">—</div><div class="kpi-sub">Active loans</div><div class="kpi-icon"><i class="fas fa-check"></i></div></div>
+        <div class="kpi-card red"><div class="kpi-label">Pending</div><div class="kpi-value" id="pendingLoans">—</div><div class="kpi-sub">Under review</div><div class="kpi-icon"><i class="fas fa-clock"></i></div></div>
+      </div>
+
+      <!-- My Loans Table -->
+      <div class="chart-card" style="margin-top:28px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div class="chart-title" style="margin:0"><i class="fas fa-list" style="color:var(--accent)"></i> My Loan Applications</div>
+          <a href="apply-loan.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Application</a>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Loan ID</th><th>Type</th><th>Amount</th><th>Tenure</th><th>Applied</th><th>Status</th></tr></thead>
+            <tbody id="loansBody"><tr><td colspan="6" style="text-align:center;padding:32px"><div class="spinner" style="margin:0 auto"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px">
+        <a href="apply-loan.html" class="card" style="text-align:center;text-decoration:none;cursor:pointer">
+          <div style="font-size:2rem;margin-bottom:12px">💰</div>
+          <div style="font-weight:600;margin-bottom:6px">Apply for Loan</div>
+          <div style="font-size:0.82rem;color:var(--text-muted)">Personal, Home, Business & more</div>
+        </a>
+        <a href="emi-calc.html" class="card" style="text-align:center;text-decoration:none;cursor:pointer">
+          <div style="font-size:2rem;margin-bottom:12px">🧮</div>
+          <div style="font-weight:600;margin-bottom:6px">EMI Calculator</div>
+          <div style="font-size:0.82rem;color:var(--text-muted)">Plan your monthly repayments</div>
+        </a>
+        <a href="account.html" class="card" style="text-align:center;text-decoration:none;cursor:pointer">
+          <div style="font-size:2rem;margin-bottom:12px">🏦</div>
+          <div style="font-weight:600;margin-bottom:6px">Fixed Deposit</div>
+          <div style="font-size:0.82rem;color:var(--text-muted)">Earn up to 9.2% p.a.</div>
+        </a>
+        <a href="account.html" class="card" style="text-align:center;text-decoration:none;cursor:pointer">
+          <div style="font-size:2rem;margin-bottom:12px">💳</div>
+          <div style="font-weight:600;margin-bottom:6px">Deposit Funds</div>
+          <div style="font-size:0.82rem;color:var(--text-muted)">Add money to your account</div>
+        </a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+requireAuth('customer');
+document.getElementById('dateDisplay').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+async function loadDashboard() {
+  const profile = await apiGet('/api/customer/profile');
+  const loans = await apiGet('/api/customer/loans');
+
+  // Update UI
+  const initials = profile.name.split(' ').map(n=>n[0]).join('').slice(0,2);
+  document.getElementById('sidebarAvatar').textContent=initials;
+  document.getElementById('bigAvatar').textContent=initials;
+  document.getElementById('sidebarName').textContent=profile.name.split(' ')[0];
+  document.getElementById('welcomeMsg').textContent=`Welcome back, ${profile.name.split(' ')[0]}! 👋`;
+  document.getElementById('profileName').textContent=profile.name;
+  document.getElementById('profileEmail').textContent=profile.email;
+  document.getElementById('profileAccNo').textContent=profile.accountNo;
+  document.getElementById('profilePhone').textContent=profile.phone;
+
+  const cs = profile.creditScore || 700;
+  const csLabel = cs>=750?'Excellent 🟢':cs>=650?'Good 🟡':'Fair 🔴';
+  const csColor = cs>=750?'var(--success)':cs>=650?'var(--warning)':'var(--danger)';
+  document.getElementById('creditScore').textContent=cs;
+  document.getElementById('creditScore').style.color=csColor;
+  document.getElementById('creditLabel').textContent=csLabel;
+  document.getElementById('creditLabel').style.color=csColor;
+
+  document.getElementById('balance').textContent='₹'+(profile.balance||0).toLocaleString('en-IN');
+  document.getElementById('totalLoans').textContent=loans.length;
+  document.getElementById('approvedLoans').textContent=loans.filter(l=>l.status==='approved').length;
+  document.getElementById('pendingLoans').textContent=loans.filter(l=>l.status==='pending').length;
+
+  document.getElementById('loansBody').innerHTML = loans.length===0
+    ? `<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-muted)"><i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:8px"></i>No loan applications yet. <a href="apply-loan.html" style="color:var(--accent)">Apply now →</a></td></tr>`
+    : loans.map(l=>`
+    <tr>
+      <td><strong>${l.id}</strong></td>
+      <td>${l.loanType}</td>
+      <td><strong>₹${l.amount.toLocaleString('en-IN')}</strong></td>
+      <td>${l.tenure} months</td>
+      <td>${l.appliedDate}</td>
+      <td><span class="badge badge-${l.status==='approved'?'success':l.status==='rejected'?'danger':'warning'}">${l.status}</span></td>
+    </tr>`).join('');
+}
+
+loadDashboard();
+</script>
+</body>
+</html>

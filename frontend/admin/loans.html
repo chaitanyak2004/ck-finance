@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Loan Management – CK Finance Admin</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="nav-logo-icon">CK</div>
+      <div class="nav-logo-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem">CK <span style="color:var(--accent)">Finance</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">Main</div>
+      <button class="sidebar-link" onclick="location.href='dashboard.html'"><i class="fas fa-th-large"></i> Dashboard</button>
+      <button class="sidebar-link active"><i class="fas fa-file-invoice-dollar"></i> Loan Management</button>
+      <button class="sidebar-link" onclick="location.href='credit.html'"><i class="fas fa-chart-bar"></i> Credit Analysis</button>
+      <div class="sidebar-section-title">System</div>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+        <div><div class="sidebar-user-name" id="sidebarName">Admin</div><div class="sidebar-user-role">Administrator</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div class="dash-topbar-title"><i class="fas fa-file-invoice-dollar" style="color:var(--accent)"></i> &nbsp;Loan Management</div>
+      <div class="dash-topbar-actions">
+        <a href="../index.html" class="btn btn-outline btn-sm"><i class="fas fa-home"></i> Home</a>
+      </div>
+    </div>
+
+    <div class="dash-content">
+      <!-- Summary Cards -->
+      <div class="kpi-grid" style="margin-bottom:28px">
+        <div class="kpi-card gold"><div class="kpi-label">Total Applications</div><div class="kpi-value" id="totalCount">—</div><div class="kpi-icon"><i class="fas fa-file"></i></div></div>
+        <div class="kpi-card green"><div class="kpi-label">Approved</div><div class="kpi-value" id="approvedCount">—</div><div class="kpi-icon"><i class="fas fa-check"></i></div></div>
+        <div class="kpi-card red"><div class="kpi-label">Pending</div><div class="kpi-value" id="pendingCount">—</div><div class="kpi-icon"><i class="fas fa-clock"></i></div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Rejected</div><div class="kpi-value" id="rejectedCount">—</div><div class="kpi-icon"><i class="fas fa-times"></i></div></div>
+      </div>
+
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div class="chart-title" style="margin:0"><i class="fas fa-list-check" style="color:var(--accent)"></i> All Loan Applications</div>
+          <div class="loan-filters">
+            <select class="filter-select" id="statusFilter" onchange="filterLoans()">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <select class="filter-select" id="typeFilter" onchange="filterLoans()">
+              <option value="all">All Types</option>
+              <option value="Personal Loan">Personal Loan</option>
+              <option value="Home Loan">Home Loan</option>
+              <option value="Business Loan">Business Loan</option>
+              <option value="Vehicle Loan">Vehicle Loan</option>
+              <option value="Education Loan">Education Loan</option>
+            </select>
+            <input type="text" class="filter-select" id="searchFilter" placeholder="Search customer..." oninput="filterLoans()" style="min-width:160px"/>
+          </div>
+        </div>
+        <div id="alertArea"></div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Loan ID</th><th>Customer</th><th>Loan Type</th><th>Amount</th><th>Tenure</th>
+                <th>Credit Score</th><th>Income</th><th>Applied</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="loansBody">
+              <tr><td colspan="10" style="text-align:center;padding:40px;color:var(--text-muted)"><div class="spinner" style="margin:0 auto"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Loan Detail Modal -->
+<div id="modal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)">
+  <div style="background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;max-width:540px;width:90%;position:relative;max-height:90vh;overflow-y:auto">
+    <button onclick="closeModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer"><i class="fas fa-times"></i></button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+requireAuth('admin');
+let allLoans = [];
+const user = getUser();
+if(user){ document.getElementById('sidebarName').textContent=user.name; document.getElementById('sidebarAvatar').textContent=user.name[0]; }
+
+async function loadLoans() {
+  allLoans = await apiGet('/api/admin/loans');
+  updateCounts();
+  renderLoans(allLoans);
+}
+
+function updateCounts() {
+  document.getElementById('totalCount').textContent=allLoans.length;
+  document.getElementById('approvedCount').textContent=allLoans.filter(l=>l.status==='approved').length;
+  document.getElementById('pendingCount').textContent=allLoans.filter(l=>l.status==='pending').length;
+  document.getElementById('rejectedCount').textContent=allLoans.filter(l=>l.status==='rejected').length;
+}
+
+function filterLoans() {
+  const status = document.getElementById('statusFilter').value;
+  const type = document.getElementById('typeFilter').value;
+  const search = document.getElementById('searchFilter').value.toLowerCase();
+  let filtered = allLoans;
+  if(status!=='all') filtered = filtered.filter(l=>l.status===status);
+  if(type!=='all') filtered = filtered.filter(l=>l.loanType===type);
+  if(search) filtered = filtered.filter(l=>l.customerName.toLowerCase().includes(search)||l.id.toLowerCase().includes(search));
+  renderLoans(filtered);
+}
+
+function renderLoans(loans) {
+  document.getElementById('loansBody').innerHTML = loans.length===0
+    ? `<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--text-muted)"><i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:8px"></i>No loans found</td></tr>`
+    : loans.map(l=>`
+    <tr>
+      <td><strong>${l.id}</strong></td>
+      <td>${l.customerName}</td>
+      <td><span style="font-size:0.82rem">${l.loanType}</span></td>
+      <td><strong>₹${l.amount.toLocaleString('en-IN')}</strong></td>
+      <td>${l.tenure} mo</td>
+      <td>
+        <span style="font-weight:600;color:${l.creditScore>=750?'var(--success)':l.creditScore>=650?'var(--warning)':'var(--danger)'}">${l.creditScore}</span>
+      </td>
+      <td>₹${l.monthlyIncome?.toLocaleString('en-IN')}</td>
+      <td style="font-size:0.82rem">${l.appliedDate}</td>
+      <td><span class="badge badge-${l.status==='approved'?'success':l.status==='rejected'?'danger':'warning'}">${l.status}</span></td>
+      <td>
+        <div class="action-btns">
+          <button class="btn btn-sm" style="padding:6px 10px;background:rgba(59,130,246,0.1);color:var(--info);border:1px solid rgba(59,130,246,0.3)" onclick="viewLoan('${l.id}')"><i class="fas fa-eye"></i></button>
+          ${l.status==='pending'?`
+          <button class="btn btn-sm btn-success" style="padding:6px 10px" onclick="updateStatus('${l.id}','approved')"><i class="fas fa-check"></i></button>
+          <button class="btn btn-sm btn-danger" style="padding:6px 10px" onclick="updateStatus('${l.id}','rejected')"><i class="fas fa-times"></i></button>` : ''}
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+async function updateStatus(id, status) {
+  try {
+    await apiPut(`/api/admin/loans/${id}/status`, {status});
+    await loadLoans();
+    document.getElementById('alertArea').innerHTML=`<div class="alert alert-success"><i class="fas fa-check-circle"></i> Loan ${id} ${status} successfully</div>`;
+    setTimeout(()=>document.getElementById('alertArea').innerHTML='',3000);
+  } catch(e) { console.error(e); }
+}
+
+function viewLoan(id) {
+  const loan = allLoans.find(l=>l.id===id);
+  if(!loan) return;
+  const risk = loan.creditScore>=750?'Low':loan.creditScore>=650?'Medium':'High';
+  const riskColor = loan.creditScore>=750?'var(--success)':loan.creditScore>=650?'var(--warning)':'var(--danger)';
+  document.getElementById('modalContent').innerHTML=`
+    <h3 style="margin-bottom:20px;display:flex;align-items:center;gap:10px"><i class="fas fa-file-invoice" style="color:var(--accent)"></i>Loan Details – ${loan.id}</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      ${[['Customer',loan.customerName],['Loan Type',loan.loanType],['Amount','₹'+loan.amount.toLocaleString('en-IN')],['Tenure',loan.tenure+' months'],['Purpose',loan.purpose],['Employment',loan.employment],['Monthly Income','₹'+loan.monthlyIncome?.toLocaleString('en-IN')],['Applied',loan.appliedDate]].map(([k,v])=>`<div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:12px"><div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">${k}</div><div style="font-weight:600;font-size:0.9rem">${v}</div></div>`).join('')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Credit Score</div>
+        <div style="font-size:1.8rem;font-weight:800;color:${riskColor}">${loan.creditScore}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Risk Level</div>
+        <div style="font-size:1.4rem;font-weight:700;color:${riskColor}">${risk}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:flex-end">
+      ${loan.status==='pending'?`
+      <button class="btn btn-success" onclick="updateStatus('${loan.id}','approved');closeModal()"><i class="fas fa-check"></i> Approve</button>
+      <button class="btn btn-danger" onclick="updateStatus('${loan.id}','rejected');closeModal()"><i class="fas fa-times"></i> Reject</button>`:
+      `<span class="badge badge-${loan.status==='approved'?'success':'danger'}" style="padding:10px 20px;font-size:0.9rem">${loan.status.toUpperCase()}</span>`}
+    </div>`;
+  document.getElementById('modal').style.display='flex';
+}
+
+function closeModal() { document.getElementById('modal').style.display='none'; }
+document.getElementById('modal').onclick = e => { if(e.target===document.getElementById('modal')) closeModal(); };
+
+loadLoans();
+</script>
+</body>
+</html>

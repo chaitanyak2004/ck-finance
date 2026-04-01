@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Apply for Loan – CK Finance</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="nav-logo-icon">CK</div>
+      <div class="nav-logo-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem">CK <span style="color:var(--accent)">Finance</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">My Account</div>
+      <button class="sidebar-link" onclick="location.href='dashboard.html'"><i class="fas fa-th-large"></i> Dashboard</button>
+      <button class="sidebar-link active"><i class="fas fa-hand-holding-dollar"></i> Apply for Loan</button>
+      <button class="sidebar-link" onclick="location.href='emi-calc.html'"><i class="fas fa-calculator"></i> EMI Calculator</button>
+      <button class="sidebar-link" onclick="location.href='account.html'"><i class="fas fa-piggy-bank"></i> My Account / FD</button>
+      <div class="sidebar-section-title">More</div>
+      <button class="sidebar-link" onclick="location.href='../index.html'"><i class="fas fa-home"></i> Home</button>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+        <div><div class="sidebar-user-name" id="sidebarName">Customer</div><div class="sidebar-user-role">Account Holder</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div class="dash-topbar-title"><i class="fas fa-hand-holding-dollar" style="color:var(--accent)"></i> &nbsp;Loan Application</div>
+    </div>
+    <div class="dash-content">
+      <div style="max-width:700px;margin:0 auto">
+        <!-- Steps -->
+        <div class="steps" id="stepsBar" style="margin-bottom:32px">
+          <div class="step active" id="step1">
+            <div class="step-num">1</div>
+            <div class="step-label">Loan Details</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" id="step2">
+            <div class="step-num">2</div>
+            <div class="step-label">Personal Info</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" id="step3">
+            <div class="step-num">3</div>
+            <div class="step-label">Review</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" id="step4">
+            <div class="step-num">4</div>
+            <div class="step-label">Submitted</div>
+          </div>
+        </div>
+
+        <!-- Step 1: Loan Details -->
+        <div class="chart-card" id="formStep1">
+          <h3 style="margin-bottom:20px"><i class="fas fa-file-invoice-dollar" style="color:var(--accent)"></i> &nbsp;Loan Details</h3>
+          <div class="form-group">
+            <label class="form-label">Loan Type *</label>
+            <select class="form-control" id="loanType">
+              <option value="">Select loan type</option>
+              <option value="Personal Loan">Personal Loan</option>
+              <option value="Home Loan">Home Loan</option>
+              <option value="Business Loan">Business Loan</option>
+              <option value="Vehicle Loan">Vehicle Loan</option>
+              <option value="Education Loan">Education Loan</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Loan Amount (₹) *</label>
+              <input type="number" class="form-control" id="loanAmount" placeholder="e.g. 500000" min="10000" max="50000000"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tenure (Months) *</label>
+              <select class="form-control" id="loanTenure">
+                <option value="">Select tenure</option>
+                <option value="12">12 months (1 yr)</option>
+                <option value="24">24 months (2 yrs)</option>
+                <option value="36">36 months (3 yrs)</option>
+                <option value="48">48 months (4 yrs)</option>
+                <option value="60">60 months (5 yrs)</option>
+                <option value="84">84 months (7 yrs)</option>
+                <option value="120">120 months (10 yrs)</option>
+                <option value="180">180 months (15 yrs)</option>
+                <option value="240">240 months (20 yrs)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Purpose *</label>
+            <input type="text" class="form-control" id="loanPurpose" placeholder="Briefly describe the purpose"/>
+          </div>
+          <!-- EMI Preview -->
+          <div id="emiPreview" style="display:none;background:rgba(244,160,36,0.06);border:1px solid rgba(244,160,36,0.2);border-radius:12px;padding:16px;margin-bottom:16px">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">Estimated Monthly EMI</div>
+            <div style="font-size:1.8rem;font-weight:800;color:var(--accent);font-family:'Outfit',sans-serif" id="emiPreviewVal">—</div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="goStep(2)">Next: Personal Info <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Step 2: Personal Info -->
+        <div class="chart-card" id="formStep2" style="display:none">
+          <h3 style="margin-bottom:20px"><i class="fas fa-user" style="color:var(--accent)"></i> &nbsp;Personal & Financial Details</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Monthly Income (₹) *</label>
+              <input type="number" class="form-control" id="monthlyIncome" placeholder="e.g. 75000"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Employment Type *</label>
+              <select class="form-control" id="employment">
+                <option value="">Select</option>
+                <option value="Salaried">Salaried</option>
+                <option value="Self-Employed">Self-Employed</option>
+                <option value="Business Owner">Business Owner</option>
+                <option value="Freelancer">Freelancer</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company / Employer Name</label>
+            <input type="text" class="form-control" id="employer" placeholder="e.g. Infosys Ltd."/>
+          </div>
+          <div style="margin-bottom:20px;padding:14px;background:rgba(59,130,246,0.07);border-radius:10px;border:1px solid rgba(59,130,246,0.2);font-size:0.85rem;color:var(--text-secondary)">
+            <i class="fas fa-info-circle" style="color:var(--info)"></i> &nbsp;Your personal information is securely encrypted and used only for loan processing.
+          </div>
+          <div style="display:flex;gap:12px">
+            <button class="btn btn-outline" onclick="goStep(1)" style="flex:1;justify-content:center"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" onclick="goStep(3)" style="flex:2;justify-content:center">Review Application <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div class="chart-card" id="formStep3" style="display:none">
+          <h3 style="margin-bottom:20px"><i class="fas fa-eye" style="color:var(--accent)"></i> &nbsp;Review Your Application</h3>
+          <div id="reviewContent" style="display:grid;gap:12px;margin-bottom:24px"></div>
+          <div style="padding:14px;background:rgba(34,197,94,0.06);border-radius:10px;border:1px solid rgba(34,197,94,0.2);font-size:0.85rem;color:var(--text-secondary);margin-bottom:20px">
+            <i class="fas fa-circle-check" style="color:var(--success)"></i> &nbsp;By submitting, you agree to our <a href="#" style="color:var(--accent)">Terms & Conditions</a> and authorise CK Finance to process your application.
+          </div>
+          <div id="submitAlert"></div>
+          <div style="display:flex;gap:12px">
+            <button class="btn btn-outline" onclick="goStep(2)" style="flex:1;justify-content:center"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" onclick="submitLoan()" style="flex:2;justify-content:center" id="submitBtn"><i class="fas fa-paper-plane"></i> Submit Application</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Success -->
+        <div class="chart-card" id="formStep4" style="display:none;text-align:center">
+          <div style="font-size:4rem;margin-bottom:20px">🎉</div>
+          <h2 style="margin-bottom:12px;color:var(--success)">Application Submitted!</h2>
+          <p style="margin-bottom:8px">Your loan application <strong id="submittedId" style="color:var(--accent)">—</strong> has been successfully submitted.</p>
+          <p>Our team will review it within 48 working hours. You'll be notified via email.</p>
+          <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a href="dashboard.html" class="btn btn-primary"><i class="fas fa-th-large"></i> My Dashboard</a>
+            <a href="apply-loan.html" class="btn btn-outline"><i class="fas fa-plus"></i> New Application</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+requireAuth('customer');
+const user = getUser();
+if(user){ document.getElementById('sidebarName').textContent=user.name?.split(' ')[0]; document.getElementById('sidebarAvatar').textContent=user.name?.[0]||'U'; }
+
+// EMI Preview
+['loanAmount','loanTenure'].forEach(id=>document.getElementById(id).addEventListener('input',updateEMIPreview));
+function updateEMIPreview() {
+  const amt = parseFloat(document.getElementById('loanAmount').value);
+  const months = parseInt(document.getElementById('loanTenure').value);
+  if(amt && months) {
+    const r = 0.105/12;
+    const emi = (amt*r*Math.pow(1+r,months))/(Math.pow(1+r,months)-1);
+    document.getElementById('emiPreviewVal').textContent='₹'+Math.round(emi).toLocaleString('en-IN');
+    document.getElementById('emiPreview').style.display='block';
+  }
+}
+
+function goStep(n) {
+  // Validate step 1
+  if(n===2) {
+    if(!document.getElementById('loanType').value||!document.getElementById('loanAmount').value||!document.getElementById('loanTenure').value||!document.getElementById('loanPurpose').value) {
+      alert('Please fill all required fields'); return;
+    }
+  }
+  if(n===3) {
+    if(!document.getElementById('monthlyIncome').value||!document.getElementById('employment').value) {
+      alert('Please fill all required fields'); return;
+    }
+    buildReview();
+  }
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('formStep'+i).style.display=i===n?'block':'none';
+    const stepEl=document.getElementById('step'+i);
+    if(stepEl) {
+      stepEl.className='step'+(i===n?' active':i<n?' done':'');
+    }
+  });
+}
+
+function buildReview() {
+  const amt = parseFloat(document.getElementById('loanAmount').value);
+  const months = parseInt(document.getElementById('loanTenure').value);
+  const r = 0.105/12;
+  const emi = Math.round((amt*r*Math.pow(1+r,months))/(Math.pow(1+r,months)-1));
+  const rows = [
+    ['Loan Type',document.getElementById('loanType').value],
+    ['Amount','₹'+amt.toLocaleString('en-IN')],
+    ['Tenure',months+' months'],
+    ['Purpose',document.getElementById('loanPurpose').value],
+    ['Monthly Income','₹'+parseFloat(document.getElementById('monthlyIncome').value).toLocaleString('en-IN')],
+    ['Employment',document.getElementById('employment').value],
+    ['Est. Monthly EMI','₹'+emi.toLocaleString('en-IN')],
+  ];
+  document.getElementById('reviewContent').innerHTML = rows.map(([k,v])=>`
+    <div style="display:flex;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,0.04);border-radius:10px">
+      <span style="color:var(--text-muted);font-size:0.85rem">${k}</span>
+      <span style="font-weight:600;font-size:0.9rem">${v}</span>
+    </div>`).join('');
+}
+
+async function submitLoan() {
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML='<div class="spinner" style="width:16px;height:16px;border-width:2px"></div> Submitting...';
+  btn.disabled=true;
+  try {
+    const res = await apiPost('/api/customer/loans/apply', {
+      loanType: document.getElementById('loanType').value,
+      amount: document.getElementById('loanAmount').value,
+      tenure: document.getElementById('loanTenure').value,
+      purpose: document.getElementById('loanPurpose').value,
+      monthlyIncome: document.getElementById('monthlyIncome').value,
+      employment: document.getElementById('employment').value,
+    });
+    document.getElementById('submittedId').textContent=res.id;
+    goStep(4);
+  } catch(e) {
+    document.getElementById('submitAlert').innerHTML=`<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i>${e.message}</div>`;
+    btn.innerHTML='<i class="fas fa-paper-plane"></i> Submit Application';
+    btn.disabled=false;
+  }
+}
+</script>
+</body>
+</html>

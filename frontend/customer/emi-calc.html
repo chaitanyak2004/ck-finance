@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>EMI Calculator – CK Finance</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="nav-logo-icon">CK</div>
+      <div class="nav-logo-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem">CK <span style="color:var(--accent)">Finance</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">My Account</div>
+      <button class="sidebar-link" onclick="location.href='dashboard.html'"><i class="fas fa-th-large"></i> Dashboard</button>
+      <button class="sidebar-link" onclick="location.href='apply-loan.html'"><i class="fas fa-hand-holding-dollar"></i> Apply for Loan</button>
+      <button class="sidebar-link active"><i class="fas fa-calculator"></i> EMI Calculator</button>
+      <button class="sidebar-link" onclick="location.href='account.html'"><i class="fas fa-piggy-bank"></i> My Account / FD</button>
+      <div class="sidebar-section-title">More</div>
+      <button class="sidebar-link" onclick="location.href='../index.html'"><i class="fas fa-home"></i> Home</button>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+        <div><div class="sidebar-user-name" id="sidebarName">Customer</div><div class="sidebar-user-role">Account Holder</div></div>
+      </div>
+    </div>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div class="dash-topbar-title"><i class="fas fa-calculator" style="color:var(--accent)"></i> &nbsp;EMI Calculator</div>
+    </div>
+    <div class="dash-content">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+        <!-- Input Card -->
+        <div class="chart-card">
+          <h3 style="margin-bottom:24px">Calculate Your EMI</h3>
+          <div class="form-group">
+            <label class="form-label" style="display:flex;justify-content:space-between">Loan Amount <strong style="color:var(--accent)" id="amtDisplay">₹5,00,000</strong></label>
+            <input type="range" id="amtSlider" min="10000" max="10000000" step="10000" value="500000" oninput="calc()" style="width:100%;accent-color:var(--accent);margin-top:8px"/>
+            <input type="number" class="form-control" id="amtInput" value="500000" oninput="syncSlider('amt')" style="margin-top:10px"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="display:flex;justify-content:space-between">Interest Rate (% p.a.) <strong style="color:var(--accent)" id="rateDisplay">10.5%</strong></label>
+            <input type="range" id="rateSlider" min="6" max="24" step="0.5" value="10.5" oninput="calc()" style="width:100%;accent-color:var(--accent);margin-top:8px"/>
+            <input type="number" class="form-control" id="rateInput" value="10.5" step="0.5" oninput="syncSlider('rate')" style="margin-top:10px"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="display:flex;justify-content:space-between">Loan Tenure (Months) <strong style="color:var(--accent)" id="tenDisplay">36 months</strong></label>
+            <input type="range" id="tenSlider" min="6" max="360" step="6" value="36" oninput="calc()" style="width:100%;accent-color:var(--accent);margin-top:8px"/>
+            <input type="number" class="form-control" id="tenInput" value="36" oninput="syncSlider('ten')" style="margin-top:10px"/>
+          </div>
+          <a href="apply-loan.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px">
+            <i class="fas fa-hand-holding-dollar"></i> Apply for This Loan
+          </a>
+        </div>
+
+        <!-- Result Card -->
+        <div>
+          <div class="chart-card" style="text-align:center;margin-bottom:20px;background:linear-gradient(135deg,rgba(36,86,164,0.2),rgba(244,160,36,0.08))">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">Monthly EMI</div>
+            <div style="font-size:3rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--accent)" id="emiResult">—</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)" id="emiNote">per month</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+            <div class="chart-card" style="text-align:center">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Principal Amount</div>
+              <div style="font-size:1.2rem;font-weight:700;font-family:'Outfit',sans-serif" id="principalResult">—</div>
+            </div>
+            <div class="chart-card" style="text-align:center">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Total Interest</div>
+              <div style="font-size:1.2rem;font-weight:700;font-family:'Outfit',sans-serif;color:var(--danger)" id="interestResult">—</div>
+            </div>
+            <div class="chart-card" style="text-align:center;grid-column:span 2">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Total Amount Payable</div>
+              <div style="font-size:1.5rem;font-weight:800;font-family:'Outfit',sans-serif;color:var(--success)" id="totalResult">—</div>
+            </div>
+          </div>
+          <!-- Pie chart -->
+          <div class="chart-card">
+            <div class="chart-title"><i class="fas fa-chart-pie" style="color:var(--accent)"></i> Payment Breakdown</div>
+            <div style="position:relative;height:220px"><canvas id="emiPie"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amortization Schedule -->
+      <div class="chart-card" style="margin-top:28px">
+        <div class="chart-title" style="margin-bottom:20px"><i class="fas fa-table" style="color:var(--accent)"></i> Yearly Amortization Schedule</div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Year</th><th>Principal Paid</th><th>Interest Paid</th><th>Total Paid</th><th>Balance</th></tr></thead>
+            <tbody id="amortBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+requireAuth('customer');
+const user = getUser();
+if(user){ document.getElementById('sidebarName').textContent=user.name?.split(' ')[0]; document.getElementById('sidebarAvatar').textContent=user.name?.[0]||'U'; }
+
+let pieChart;
+
+function syncSlider(type) {
+  if(type==='amt') { document.getElementById('amtSlider').value=document.getElementById('amtInput').value; }
+  if(type==='rate') { document.getElementById('rateSlider').value=document.getElementById('rateInput').value; }
+  if(type==='ten') { document.getElementById('tenSlider').value=document.getElementById('tenInput').value; }
+  calc();
+}
+
+function calc() {
+  const amt = parseFloat(document.getElementById('amtSlider').value);
+  const rate = parseFloat(document.getElementById('rateSlider').value);
+  const months = parseInt(document.getElementById('tenSlider').value);
+
+  document.getElementById('amtInput').value=amt;
+  document.getElementById('rateInput').value=rate;
+  document.getElementById('tenInput').value=months;
+  document.getElementById('amtDisplay').textContent='₹'+amt.toLocaleString('en-IN');
+  document.getElementById('rateDisplay').textContent=rate+'%';
+  document.getElementById('tenDisplay').textContent=months+' months';
+
+  const r = rate/12/100;
+  const emi = r===0 ? amt/months : (amt*r*Math.pow(1+r,months))/(Math.pow(1+r,months)-1);
+  const totalPay = emi*months;
+  const totalInt = totalPay-amt;
+
+  document.getElementById('emiResult').textContent='₹'+Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('principalResult').textContent='₹'+amt.toLocaleString('en-IN');
+  document.getElementById('interestResult').textContent='₹'+Math.round(totalInt).toLocaleString('en-IN');
+  document.getElementById('totalResult').textContent='₹'+Math.round(totalPay).toLocaleString('en-IN');
+
+  // Pie
+  if(pieChart) pieChart.destroy();
+  pieChart = new Chart(document.getElementById('emiPie'),{
+    type:'doughnut',
+    data:{labels:['Principal','Interest'],datasets:[{data:[Math.round(amt),Math.round(totalInt)],backgroundColor:['rgba(34,197,94,0.8)','rgba(239,68,68,0.8)'],borderColor:['#22c55e','#ef4444'],borderWidth:2}]},
+    options:{plugins:{legend:{labels:{color:'#94a3b8',font:{family:'Inter'}},position:'bottom'}},animation:{duration:500},cutout:'65%'}
+  });
+
+  // Amortization
+  let balance=amt;
+  let rows='';
+  for(let y=1; balance>0 && y<=Math.ceil(months/12); y++) {
+    let yPrin=0, yInt=0;
+    for(let m=1; m<=12 && balance>0; m++) {
+      const intPart=balance*r;
+      const prinPart=Math.min(emi-intPart,balance);
+      yInt+=intPart; yPrin+=prinPart; balance-=prinPart;
+    }
+    rows+=`<tr>
+      <td><strong>Year ${y}</strong></td>
+      <td>₹${Math.round(yPrin).toLocaleString('en-IN')}</td>
+      <td style="color:var(--danger)">₹${Math.round(yInt).toLocaleString('en-IN')}</td>
+      <td>₹${Math.round(yPrin+yInt).toLocaleString('en-IN')}</td>
+      <td style="color:${balance<=0?'var(--success)':'var(--text-secondary)'}">₹${Math.max(0,Math.round(balance)).toLocaleString('en-IN')}</td>
+    </tr>`;
+  }
+  document.getElementById('amortBody').innerHTML=rows;
+}
+
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Account & FD – CK Finance</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="nav-logo-icon">CK</div>
+      <div class="nav-logo-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem">CK <span style="color:var(--accent)">Finance</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">My Account</div>
+      <button class="sidebar-link" onclick="location.href='dashboard.html'"><i class="fas fa-th-large"></i> Dashboard</button>
+      <button class="sidebar-link" onclick="location.href='apply-loan.html'"><i class="fas fa-hand-holding-dollar"></i> Apply for Loan</button>
+      <button class="sidebar-link" onclick="location.href='emi-calc.html'"><i class="fas fa-calculator"></i> EMI Calculator</button>
+      <button class="sidebar-link active"><i class="fas fa-piggy-bank"></i> My Account / FD</button>
+      <div class="sidebar-section-title">More</div>
+      <button class="sidebar-link" onclick="location.href='../index.html'"><i class="fas fa-home"></i> Home</button>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+        <div><div class="sidebar-user-name" id="sidebarName">Customer</div><div class="sidebar-user-role">Account Holder</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div class="dash-topbar-title"><i class="fas fa-piggy-bank" style="color:var(--accent)"></i> &nbsp;My Account & Fixed Deposits</div>
+    </div>
+    <div class="dash-content">
+      <!-- Account Summary -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:28px">
+        <div class="kpi-card gold"><div class="kpi-label">Account No.</div><div style="font-size:1.1rem;font-weight:700;font-family:'Outfit',sans-serif" id="accNo">—</div><div class="kpi-sub">Savings Account</div><div class="kpi-icon"><i class="fas fa-id-card"></i></div></div>
+        <div class="kpi-card green"><div class="kpi-label">Savings Balance</div><div class="kpi-value" id="savBalance">—</div><div class="kpi-sub">Available balance</div><div class="kpi-icon"><i class="fas fa-wallet"></i></div></div>
+        <div class="kpi-card blue"><div class="kpi-label">FD Balance</div><div class="kpi-value" id="fdBalance">—</div><div class="kpi-sub">Fixed deposits</div><div class="kpi-icon"><i class="fas fa-building-columns"></i></div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+        <!-- Deposit Section -->
+        <div>
+          <div class="chart-card" style="margin-bottom:20px">
+            <div class="tabs" style="margin-bottom:24px">
+              <button class="tab-btn active" id="savTab" onclick="switchTab('savings')"><i class="fas fa-wallet"></i> Add Savings</button>
+              <button class="tab-btn" id="fdTab" onclick="switchTab('fd')"><i class="fas fa-building-columns"></i> Open FD</button>
+            </div>
+
+            <!-- Savings Deposit -->
+            <div id="savingsTab">
+              <h4 style="margin-bottom:16px">Deposit to Savings Account</h4>
+              <div class="form-group">
+                <label class="form-label">Deposit Amount (₹)</label>
+                <input type="number" class="form-control" id="savAmt" placeholder="e.g. 10000" min="100"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Source of Funds</label>
+                <select class="form-control">
+                  <option>Salary / Business Income</option>
+                  <option>Savings Transfer</option>
+                  <option>Gift / Inheritance</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div id="savAlert"></div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="deposit('savings')">
+                <i class="fas fa-arrow-up"></i> Deposit Now
+              </button>
+            </div>
+
+            <!-- FD Deposit -->
+            <div id="fdTabContent" style="display:none">
+              <h4 style="margin-bottom:16px">Open Fixed Deposit</h4>
+              <div class="form-group">
+                <label class="form-label">FD Amount (₹)</label>
+                <input type="number" class="form-control" id="fdAmt" placeholder="Min. ₹5,000" min="5000" oninput="calcFD()"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">FD Tenure</label>
+                <select class="form-control" id="fdTenure" onchange="calcFD()">
+                  <option value="12,7.5">12 months – 7.5% p.a.</option>
+                  <option value="24,8.25">24 months – 8.25% p.a.</option>
+                  <option value="36,8.75" selected>36 months – 8.75% p.a.</option>
+                  <option value="48,9.0">48 months – 9.0% p.a.</option>
+                  <option value="60,9.2">60 months – 9.2% p.a.</option>
+                </select>
+              </div>
+              <div id="fdPreview" style="display:none;background:rgba(244,160,36,0.06);border:1px solid rgba(244,160,36,0.2);border-radius:12px;padding:16px;margin-bottom:16px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <div><div style="font-size:0.7rem;color:var(--text-muted)">Maturity Amount</div><div style="font-weight:700;font-size:1.1rem;color:var(--success)" id="fdMaturity">—</div></div>
+                  <div><div style="font-size:0.7rem;color:var(--text-muted)">Interest Earned</div><div style="font-weight:700;font-size:1.1rem;color:var(--accent)" id="fdInterest">—</div></div>
+                </div>
+              </div>
+              <div id="fdAlert"></div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="deposit('fd')">
+                <i class="fas fa-building-columns"></i> Open Fixed Deposit
+              </button>
+            </div>
+          </div>
+
+          <!-- FD Interest Rates -->
+          <div class="chart-card">
+            <div class="chart-title" style="margin-bottom:16px"><i class="fas fa-percent" style="color:var(--accent)"></i> FD Interest Rates</div>
+            <table style="width:100%;border-collapse:collapse;font-size:0.88rem">
+              <thead><tr style="border-bottom:1px solid var(--border)"><th style="padding:8px 12px;text-align:left;color:var(--text-muted)">Tenure</th><th style="padding:8px 12px;text-align:right;color:var(--text-muted)">Rate p.a.</th></tr></thead>
+              <tbody>
+                ${[['7–14 days','5.0%'],['15–45 days','5.5%'],['46–90 days','6.5%'],['91–180 days','7.0%'],['6 months – 1 yr','7.5%'],['1 – 2 years','8.25%'],['2 – 3 years','8.75%'],['3 – 4 years','9.0%'],['4 – 5 years','9.2%']].map(([t,r])=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;color:var(--text-secondary)">${t}</td><td style="padding:10px 12px;text-align:right;font-weight:700;color:var(--accent)">${r}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Transaction History & Account Info -->
+        <div>
+          <div class="chart-card" style="margin-bottom:20px">
+            <div class="chart-title" style="margin-bottom:16px"><i class="fas fa-user-circle" style="color:var(--accent)"></i> Account Details</div>
+            <div style="display:grid;gap:12px" id="acctDetails">
+              <div style="text-align:center;padding:24px;color:var(--text-muted)"><div class="spinner" style="margin:0 auto"></div></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title" style="margin-bottom:16px"><i class="fas fa-history" style="color:var(--accent)"></i> Recent Transactions</div>
+            <div id="txnList">
+              <div style="text-align:center;padding:32px;color:var(--text-muted)">
+                <i class="fas fa-receipt" style="font-size:2rem;display:block;margin-bottom:8px;opacity:0.3"></i>
+                No transactions yet
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+requireAuth('customer');
+const user = getUser();
+if(user){ document.getElementById('sidebarName').textContent=user.name?.split(' ')[0]; document.getElementById('sidebarAvatar').textContent=user.name?.[0]||'U'; }
+
+let txns = JSON.parse(localStorage.getItem('ck_txns')||'[]');
+
+async function loadProfile() {
+  const p = await apiGet('/api/customer/profile');
+  document.getElementById('accNo').textContent=p.accountNo;
+  document.getElementById('savBalance').textContent='₹'+(p.balance||0).toLocaleString('en-IN');
+  document.getElementById('fdBalance').textContent='₹'+(p.fdBalance||0).toLocaleString('en-IN');
+  document.getElementById('acctDetails').innerHTML=[
+    ['Full Name',p.name],['Account No.',p.accountNo],['Email',p.email],['Mobile',p.phone],
+    ['Credit Score',p.creditScore],['Account Type','Savings Account'],['IFSC','CKFB0001234']
+  ].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:8px"><span style="color:var(--text-muted);font-size:0.82rem">${k}</span><span style="font-weight:600;font-size:0.85rem">${v||'—'}</span></div>`).join('');
+  renderTxns();
+}
+
+function renderTxns() {
+  const list = [...txns].reverse().slice(0,10);
+  document.getElementById('txnList').innerHTML = list.length===0
+    ? `<div style="text-align:center;padding:32px;color:var(--text-muted)"><i class="fas fa-receipt" style="font-size:2rem;display:block;margin-bottom:8px;opacity:0.3"></i>No transactions yet</div>`
+    : list.map(t=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)">
+        <div><div style="font-weight:600;font-size:0.88rem">${t.type}</div><div style="font-size:0.75rem;color:var(--text-muted)">${t.date}</div></div>
+        <div style="font-weight:700;color:var(--success)">+₹${t.amount.toLocaleString('en-IN')}</div>
+      </div>`).join('');
+}
+
+function switchTab(tab) {
+  document.getElementById('savingsTab').style.display=tab==='savings'?'block':'none';
+  document.getElementById('fdTabContent').style.display=tab==='fd'?'block':'none';
+  document.getElementById('savTab').classList.toggle('active',tab==='savings');
+  document.getElementById('fdTab').classList.toggle('active',tab==='fd');
+}
+
+function calcFD() {
+  const amt = parseFloat(document.getElementById('fdAmt').value);
+  if(!amt) return;
+  const [months,rate] = document.getElementById('fdTenure').value.split(',').map(Number);
+  const maturity = amt * Math.pow(1+rate/100/4, 4*months/12);
+  document.getElementById('fdMaturity').textContent='₹'+Math.round(maturity).toLocaleString('en-IN');
+  document.getElementById('fdInterest').textContent='₹'+Math.round(maturity-amt).toLocaleString('en-IN');
+  document.getElementById('fdPreview').style.display='block';
+}
+
+async function deposit(type) {
+  const amtEl = document.getElementById(type==='savings'?'savAmt':'fdAmt');
+  const alertEl = document.getElementById(type==='savings'?'savAlert':'fdAlert');
+  const amount = parseFloat(amtEl.value);
+  if(!amount || amount<100) { alertEl.innerHTML=`<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i>Please enter a valid amount</div>`; return; }
+  try {
+    const res = await apiPost('/api/customer/deposit',{amount,type});
+    document.getElementById('savBalance').textContent='₹'+(res.balance||0).toLocaleString('en-IN');
+    document.getElementById('fdBalance').textContent='₹'+(res.fdBalance||0).toLocaleString('en-IN');
+    txns.push({type:type==='savings'?'Savings Deposit':'Fixed Deposit Opened',amount,date:new Date().toLocaleDateString('en-IN')});
+    localStorage.setItem('ck_txns',JSON.stringify(txns));
+    renderTxns();
+    alertEl.innerHTML=`<div class="alert alert-success"><i class="fas fa-check-circle"></i>${type==='fd'?'FD opened':'Amount deposited'} successfully!</div>`;
+    amtEl.value='';
+    setTimeout(()=>alertEl.innerHTML='',3000);
+  } catch(e) { alertEl.innerHTML=`<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i>${e.message}</div>`; }
+}
+
+loadProfile();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Login – CK Finance</title>
+  <meta name="description" content="Login or register to access CK Finance customer or admin portal."/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .login-page { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; position:relative; overflow:hidden; }
+    .login-bg { position:absolute;inset:0; background:radial-gradient(ellipse at 30% 50%,rgba(36,86,164,0.4),transparent 60%), radial-gradient(ellipse at 70% 20%,rgba(244,160,36,0.15),transparent 50%); }
+    .login-grid-bg { position:absolute;inset:0;opacity:0.04; background-image:linear-gradient(rgba(255,255,255,0.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.1) 1px,transparent 1px); background-size:50px 50px; }
+    .login-container { position:relative;z-index:2; width:100%;max-width:900px; display:grid; grid-template-columns:1fr 1fr; border-radius:24px; overflow:hidden; border:1px solid var(--glass-border); box-shadow:var(--shadow-lg); }
+    .login-left { background:linear-gradient(135deg,#112240,#1a3c6e); padding:48px 40px; display:flex; flex-direction:column; justify-content:space-between; }
+    .login-right { background:rgba(13,27,42,0.95); padding:48px 40px; }
+    .login-brand { margin-bottom:32px; }
+    .login-tagline { font-size:1.6rem; font-weight:700; font-family:'Outfit',sans-serif; line-height:1.3; margin-bottom:12px; }
+    .login-desc { color:var(--text-secondary); font-size:0.9rem; }
+    .login-features { margin-top:auto; display:flex; flex-direction:column; gap:12px; }
+    .login-feature { display:flex; align-items:center; gap:12px; color:var(--text-secondary); font-size:0.88rem; }
+    .login-feature i { color:var(--accent); width:16px; }
+    .login-type-selector { display:flex; gap:8px; margin-bottom:28px; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:12px; padding:4px; }
+    .type-btn { flex:1; padding:10px; border-radius:9px; border:none; background:transparent; color:var(--text-muted); font-weight:600; cursor:pointer; transition:var(--transition); font-size:0.88rem; font-family:'Inter',sans-serif; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .type-btn.active { background:var(--accent); color:#1a1a1a; }
+    .login-title { font-size:1.5rem; font-weight:700; margin-bottom:4px; }
+    .login-subtitle { color:var(--text-muted); font-size:0.85rem; margin-bottom:28px; }
+    .forgot-link { font-size:0.82rem; color:var(--accent); }
+    .divider { text-align:center; color:var(--text-muted); font-size:0.82rem; margin:16px 0; position:relative; }
+    .divider::before,.divider::after { content:''; position:absolute; top:50%; width:40%; height:1px; background:var(--border); }
+    .divider::before { left:0; } .divider::after { right:0; }
+    .register-link { text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:16px; }
+    .register-link a { color:var(--accent); font-weight:600; }
+    @media(max-width:680px){ .login-container{grid-template-columns:1fr;} .login-left{display:none;} }
+  </style>
+</head>
+<body>
+<div class="login-page">
+  <div class="login-bg"></div>
+  <div class="login-grid-bg"></div>
+  <div class="login-container">
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+      <div>
+        <div class="nav-logo login-brand">
+          <div class="nav-logo-icon">CK</div>
+          <div class="nav-logo-text">CK <span>Finance</span></div>
+        </div>
+        <div class="login-tagline">Your Trusted<br/><span class="gradient-text">Financial Partner</span></div>
+        <p class="login-desc">Secure, fast, and transparent financial services powered by technology.</p>
+      </div>
+      <div class="login-features">
+        <div class="login-feature"><i class="fas fa-shield-halved"></i> Bank-grade 256-bit encryption</div>
+        <div class="login-feature"><i class="fas fa-bolt"></i> Instant loan decisions</div>
+        <div class="login-feature"><i class="fas fa-chart-line"></i> Real-time portfolio tracking</div>
+        <div class="login-feature"><i class="fas fa-headset"></i> 24/7 customer support</div>
+        <div class="login-feature"><i class="fas fa-building-columns"></i> RBI registered NBFC</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">
+      <!-- Type Selector -->
+      <div class="login-type-selector" id="typeSelector">
+        <button class="type-btn active" id="adminBtn" onclick="switchType('admin')">
+          <i class="fas fa-user-shield"></i> Admin
+        </button>
+        <button class="type-btn" id="customerBtn" onclick="switchType('customer')">
+          <i class="fas fa-user"></i> Customer
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <h2 class="login-title" id="loginTitle">Admin Login</h2>
+        <p class="login-subtitle" id="loginSubtitle">Sign in to the admin portal</p>
+
+        <div id="alertBox"></div>
+
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" placeholder="Enter username" required autocomplete="username"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="display:flex;justify-content:space-between">
+              Password <a href="#" class="forgot-link">Forgot?</a>
+            </label>
+            <div style="position:relative">
+              <input type="password" class="form-control" id="password" placeholder="Enter password" required autocomplete="current-password"/>
+              <button type="button" onclick="togglePwd()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer" id="pwdToggle"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div style="margin-bottom:20px">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.85rem;color:var(--text-muted)">
+              <input type="checkbox" style="accent-color:var(--accent)"/> Remember me
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+
+        <div id="customerExtra" style="display:none">
+          <div class="divider">or</div>
+          <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="showRegister()">
+            <i class="fas fa-user-plus"></i> Create New Account
+          </button>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" style="display:none">
+        <h2 class="login-title">Create Account</h2>
+        <p class="login-subtitle">Join CK Finance today</p>
+        <div id="regAlertBox"></div>
+        <form onsubmit="handleRegister(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-control" id="regName" placeholder="Your name" required/></div>
+            <div class="form-group"><label class="form-label">Username</label><input type="text" class="form-control" id="regUser" placeholder="Choose username" required/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-control" id="regEmail" placeholder="email@example.com" required/></div>
+          <div class="form-group"><label class="form-label">Mobile Number</label><input type="tel" class="form-control" id="regPhone" placeholder="+91 XXXXX XXXXX" required/></div>
+          <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-control" id="regPwd" placeholder="Create a strong password" required/></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+        </form>
+        <div class="register-link"><a onclick="showLogin()" style="cursor:pointer">← Back to Login</a></div>
+      </div>
+
+      <div style="margin-top:20px;padding:12px 16px;background:rgba(244,160,36,0.06);border-radius:10px;border:1px solid rgba(244,160,36,0.15);font-size:0.8rem;color:var(--text-muted)">
+        <div id="demoHint"><i class="fas fa-info-circle" style="color:var(--accent)"></i> &nbsp;<strong style="color:var(--accent)">Demo:</strong> admin / admin123 or customer1 / cust123</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+let currentType = 'admin';
+
+function switchType(type) {
+  currentType = type;
+  document.getElementById('adminBtn').classList.toggle('active', type==='admin');
+  document.getElementById('customerBtn').classList.toggle('active', type==='customer');
+  document.getElementById('loginTitle').textContent = type==='admin' ? 'Admin Login' : 'Customer Login';
+  document.getElementById('loginSubtitle').textContent = type==='admin' ? 'Sign in to the admin portal' : 'Access your financial dashboard';
+  document.getElementById('customerExtra').style.display = type==='customer' ? 'block' : 'none';
+  showLogin();
+}
+
+function togglePwd() {
+  const pwd = document.getElementById('password');
+  const icon = document.getElementById('pwdToggle').querySelector('i');
+  if(pwd.type==='password'){ pwd.type='text'; icon.className='fas fa-eye-slash'; }
+  else { pwd.type='password'; icon.className='fas fa-eye'; }
+}
+
+function showRegister() {
+  document.getElementById('loginForm').style.display='none';
+  document.getElementById('registerForm').style.display='block';
+}
+function showLogin() {
+  document.getElementById('loginForm').style.display='block';
+  document.getElementById('registerForm').style.display='none';
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  btn.innerHTML='<div class="spinner" style="width:18px;height:18px;border-width:2px"></div> Signing in...';
+  btn.disabled=true;
+
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({username,password})
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || 'Login failed');
+
+    if(currentType==='admin' && data.user.role!=='admin') {
+      throw new Error('Please use the Customer login tab for customer accounts');
+    }
+    if(currentType==='customer' && data.user.role!=='customer') {
+      throw new Error('Please use the Admin login tab for admin accounts');
+    }
+
+    localStorage.setItem('ck_token', data.token);
+    localStorage.setItem('ck_user', JSON.stringify(data.user));
+
+    if(data.user.role==='admin') window.location.href='admin/dashboard.html';
+    else window.location.href='customer/dashboard.html';
+  } catch(err) {
+    document.getElementById('alertBox').innerHTML=`<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i>${err.message}</div>`;
+    btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Sign In';
+    btn.disabled=false;
+  }
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  try {
+    const res = await fetch('/api/auth/register', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name: document.getElementById('regName').value,
+        username: document.getElementById('regUser').value,
+        email: document.getElementById('regEmail').value,
+        phone: document.getElementById('regPhone').value,
+        password: document.getElementById('regPwd').value
+      })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error);
+    localStorage.setItem('ck_token', data.token);
+    localStorage.setItem('ck_user', JSON.stringify(data.user));
+    window.location.href='customer/dashboard.html';
+  } catch(err) {
+    document.getElementById('regAlertBox').innerHTML=`<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i>${err.message}</div>`;
+  }
+}
+
+// Auto-switch if URL param
+const params = new URLSearchParams(window.location.search);
+if(params.get('tab')==='register') { switchType('customer'); showRegister(); }
+if(params.get('type')==='customer') switchType('customer');
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>CK Finance – Trusted Non-Banking Financial Company</title>
+  <meta name="description" content="CK Finance offers personal loans, home loans, business loans, fixed deposits and investment solutions with competitive interest rates."/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">CK</div>
+      <div class="nav-logo-text">CK <span>Finance</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="investor.html">Investor Relations</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="login.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left fade-in">
+      <div class="hero-badge">
+        <span class="badge badge-gold"><i class="fas fa-star"></i> &nbsp;#1 Trusted NBFC in India</span>
+      </div>
+      <h1 class="hero-title">
+        Smart Financial<br/><span class="gradient-text">Solutions for You</span>
+      </h1>
+      <p class="hero-subtitle">
+        Get instant loans, high-yield fixed deposits, and personalised financial planning. 
+        Empowering over 5 lakh customers with transparent, fast & reliable services.
+      </p>
+      <div class="hero-actions">
+        <a href="login.html?tab=register" class="btn btn-primary btn-lg">
+          <i class="fas fa-rocket"></i> Apply for Loan
+        </a>
+        <a href="calculator.html" class="btn btn-outline btn-lg">
+          <i class="fas fa-calculator"></i> EMI Calculator
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num" data-target="500000">0</div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-target="5000" data-prefix="₹" data-suffix="Cr+">₹0</div>
+          <div class="hero-stat-label">Loans Disbursed</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-target="15">0</div>
+          <div class="hero-stat-label">Years of Trust</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-target="98" data-suffix="%">0%</div>
+          <div class="hero-stat-label">Approval Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-in" style="animation-delay:0.3s">
+      <div class="hero-card-main">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--primary-light),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.3rem">🏦</div>
+          <div>
+            <div style="font-weight:700;font-size:1rem">CK Finance Dashboard</div>
+            <div style="color:var(--text-muted);font-size:0.8rem">Your Financial Overview</div>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="mini-stat-num">₹2.5L</div>
+            <div class="mini-stat-label">Active Loan</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">742</div>
+            <div class="mini-stat-label">Credit Score</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">₹15K</div>
+            <div class="mini-stat-label">Monthly EMI</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">24</div>
+            <div class="mini-stat-label">Months Left</div>
+          </div>
+        </div>
+        <div style="margin-top:20px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:0.8rem;color:var(--text-muted)">Repayment Progress</span>
+            <span style="font-size:0.8rem;color:var(--accent);font-weight:600">58%</span>
+          </div>
+          <div class="progress"><div class="progress-bar" style="width:58%"></div></div>
+        </div>
+      </div>
+      <div class="hero-card-float">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:1.5rem">📈</span>
+          <div>
+            <div class="hero-rate">8.5%</div>
+            <div class="hero-rate-label">Interest p.a. from</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BANNER -->
+<section class="stats-section section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="text-center">
+        <div class="stat-number" id="c1">₹5000Cr+</div>
+        <div class="stat-label">Total Loans Disbursed</div>
+      </div>
+      <div class="text-center">
+        <div class="stat-number" id="c2">5L+</div>
+        <div class="stat-label">Active Customers</div>
+      </div>
+      <div class="text-center">
+        <div class="stat-number" id="c3">48hr</div>
+        <div class="stat-label">Loan Disbursal Time</div>
+      </div>
+      <div class="text-center">
+        <div class="stat-number" id="c4">200+</div>
+        <div class="stat-label">Branches Pan India</div>
+      </div>
+      <div class="text-center">
+        <div class="stat-number" id="c5">9.2%</div>
+        <div class="stat-label">FD Interest Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="badge badge-gold" style="display:block;width:max-content;margin:0 auto 16px">Why Choose Us</div>
+    <h2 class="section-title">Banking Made <span class="gradient-text">Simple & Fast</span></h2>
+    <p class="section-subtitle">We combine technology with personal touch to deliver world-class financial services.</p>
+    <div class="features-grid">
+      <div class="card feature-card fade-in">
+        <div class="feature-icon" style="background:rgba(244,160,36,0.1);color:var(--accent)">⚡</div>
+        <h3 class="feature-title">Instant Approval</h3>
+        <p>Get loan decisions in under 48 hours with our AI-powered credit assessment system.</p>
+      </div>
+      <div class="card feature-card fade-in" style="animation-delay:0.1s">
+        <div class="feature-icon" style="background:rgba(34,197,94,0.1);color:var(--success)">🔒</div>
+        <h3 class="feature-title">100% Secure</h3>
+        <p>Bank-grade encryption and RBI-compliant processes ensure your data is always protected.</p>
+      </div>
+      <div class="card feature-card fade-in" style="animation-delay:0.2s">
+        <div class="feature-icon" style="background:rgba(59,130,246,0.1);color:var(--info)">📱</div>
+        <h3 class="feature-title">Digital First</h3>
+        <p>Apply, track, and manage your loans entirely online — no branch visits required.</p>
+      </div>
+      <div class="card feature-card fade-in" style="animation-delay:0.3s">
+        <div class="feature-icon" style="background:rgba(168,85,247,0.1);color:#a855f7">💎</div>
+        <h3 class="feature-title">Competitive Rates</h3>
+        <p>Industry-best interest rates starting from 8.5% p.a. with zero hidden charges.</p>
+      </div>
+      <div class="card feature-card fade-in" style="animation-delay:0.4s">
+        <div class="feature-icon" style="background:rgba(239,68,68,0.1);color:var(--danger)">🤝</div>
+        <h3 class="feature-title">Dedicated Support</h3>
+        <p>24/7 customer support via phone, email, and chat. Your financial partner, always.</p>
+      </div>
+      <div class="card feature-card fade-in" style="animation-delay:0.5s">
+        <div class="feature-icon" style="background:rgba(245,158,11,0.1);color:var(--warning)">📊</div>
+        <h3 class="feature-title">Smart Analytics</h3>
+        <p>Track your credit score, spending patterns, and loan health with real-time dashboards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS PREVIEW -->
+<section class="section" style="background:rgba(255,255,255,0.01)">
+  <div class="container">
+    <div class="badge badge-gold" style="display:block;width:max-content;margin:0 auto 16px">Our Products</div>
+    <h2 class="section-title">Financial Products <span class="gradient-text">for Every Need</span></h2>
+    <p class="section-subtitle">Explore our wide range of loan and investment products tailored for individuals and businesses.</p>
+    <div class="products-grid">
+      <div class="card product-card">
+        <div class="product-icon">🏠</div>
+        <h3>Home Loan</h3>
+        <p style="margin:10px 0">Make your dream home a reality with flexible EMI options.</p>
+        <div class="product-rate">8.5%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px">p.a. onwards</div>
+        <a href="products.html" class="btn btn-outline btn-sm">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card product-card">
+        <div class="product-icon">💼</div>
+        <h3>Personal Loan</h3>
+        <p style="margin:10px 0">Instant funds for any personal need – medical, travel or more.</p>
+        <div class="product-rate">10.5%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px">p.a. onwards</div>
+        <a href="products.html" class="btn btn-outline btn-sm">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card product-card">
+        <div class="product-icon">🏢</div>
+        <h3>Business Loan</h3>
+        <p style="margin:10px 0">Fuel your business growth with customised loans up to ₹5Cr.</p>
+        <div class="product-rate">11.5%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px">p.a. onwards</div>
+        <a href="products.html" class="btn btn-outline btn-sm">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card product-card">
+        <div class="product-icon">🚗</div>
+        <h3>Vehicle Loan</h3>
+        <p style="margin:10px 0">Drive your dream vehicle with zero down payment options.</p>
+        <div class="product-rate">9.5%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px">p.a. onwards</div>
+        <a href="products.html" class="btn btn-outline btn-sm">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card product-card">
+        <div class="product-icon">📚</div>
+        <h3>Education Loan</h3>
+        <p style="margin:10px 0">Invest in your future with loans up to ₹40L for top institutions.</p>
+        <div class="product-rate">9.0%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px">p.a. onwards</div>
+        <a href="products.html" class="btn btn-outline btn-sm">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card product-card" style="background:linear-gradient(135deg,rgba(244,160,36,0.1),rgba(244,160,36,0.03));border-color:rgba(244,160,36,0.3)">
+        <div class="product-icon">🏦</div>
+        <h3>Fixed Deposit</h3>
+        <p style="margin:10px 0">Earn up to 9.2% p.a. on your savings — safe, assured returns.</p>
+        <div class="product-rate" style="color:var(--accent)">9.2%</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px">p.a. returns</div>
+        <a href="products.html" class="btn btn-primary btn-sm">Open FD <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="badge badge-gold" style="display:block;width:max-content;margin:0 auto 16px">Customer Stories</div>
+    <h2 class="section-title">Trusted by <span class="gradient-text">5 Lakh+</span> Indians</h2>
+    <p class="section-subtitle">Real stories from real customers who achieved their financial goals with CK Finance.</p>
+    <div class="testimonials-grid">
+      <div class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Got my home loan approved in just 48 hours! The process was completely digital and hassle-free. CK Finance truly delivers on its promises.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RS</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem">Rahul Sharma</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Home Loan Customer, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">As a small business owner, securing funds was always difficult. CK Finance understood my needs and gave me a business loan at the best rate possible.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">PV</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem">Priya Verma</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Business Loan Customer, Pune</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="stars">★★★★½</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The FD interest rates are the best I've found anywhere. Earning 9.2% on my retirement savings gives me so much peace of mind.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AG</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem">Amit Gupta</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">FD Customer, Bengaluru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section" style="padding:60px 0">
+  <div class="container">
+    <div class="glass" style="padding:60px;text-align:center;background:linear-gradient(135deg,rgba(36,86,164,0.3),rgba(244,160,36,0.1));border-color:rgba(244,160,36,0.2)">
+      <h2 style="margin-bottom:16px">Ready to Start Your<br/><span class="gradient-text">Financial Journey?</span></h2>
+      <p style="margin-bottom:32px;font-size:1.05rem">Join 5 lakh+ Indians who trust CK Finance for their financial needs.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="login.html?tab=register" class="btn btn-primary btn-lg"><i class="fas fa-user-plus"></i> Open Account</a>
+        <a href="contact.html" class="btn btn-outline btn-lg"><i class="fas fa-phone"></i> Talk to Expert</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon">CK</div>
+          <div class="nav-logo-text">CK <span>Finance</span></div>
+        </div>
+        <p>Empowering financial dreams since 2009. RBI registered Non-Banking Financial Company providing loans, deposits and investment solutions.</p>
+        <div style="margin-top:16px;font-size:0.8rem;color:var(--text-muted)">
+          <div>🏛 RBI Reg. No: N-13.01823</div>
+          <div>📋 CIN: U65192MH2009PTC123456</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="calculator.html">EMI Calculator</a></li>
+          <li><a href="investor.html">Investor Relations</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html">Home Loan</a></li>
+          <li><a href="products.html">Personal Loan</a></li>
+          <li><a href="products.html">Business Loan</a></li>
+          <li><a href="products.html">Vehicle Loan</a></li>
+          <li><a href="products.html">Fixed Deposit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+          <li><a href="login.html">Customer Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 CK Finance Ltd. All rights reserved. | CKFinance.com</p>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// Counter animation
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = prefix + Math.floor(current).toLocaleString('en-IN') + suffix;
+    }, 30);
+  });
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { animateCounters(); observer.disconnect(); }});
+}, {threshold:0.3});
+const statsEl = document.querySelector('.hero-stats');
+if(statsEl) observer.observe(statsEl);
+</script>
+</body>
+</html>

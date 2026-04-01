@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contact Us – CK Finance</title>
+  <meta name="description" content="Get in touch with CK Finance. We're here to help 24/7."/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">CK</div><div class="nav-logo-text">CK <span>Finance</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li><li><a href="calculator.html">Calculator</a></li>
+      <li><a href="investor.html">Investor Relations</a></li><li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="login.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content container">
+    <div class="badge badge-gold" style="margin-bottom:16px">24/7 Support</div>
+    <h1 class="page-hero-title">Contact <span class="gradient-text">Us</span></h1>
+    <p style="max-width:600px;margin:0 auto;color:var(--text-secondary);font-size:1.05rem">We're here to help. Reach out through any channel convenient for you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Contact Info Cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:60px">
+      ${[
+        ['📞','Phone','1800-212-5678','Toll-free 24/7'],
+        ['📧','Email','support@ckfinance.com','Response within 4 hours'],
+        ['💬','WhatsApp','+91 98765 43210','Quick support on WhatsApp'],
+        ['🏢','Head Office','Mumbai, Maharashtra','Nariman Point, Mumbai 400021']
+      ].map(([icon,title,val,sub])=>`
+      <div class="card" style="text-align:center">
+        <div style="font-size:2rem;margin-bottom:12px">${icon}</div>
+        <h4 style="margin-bottom:6px;color:var(--accent)">${title}</h4>
+        <div style="font-weight:600;font-size:0.95rem">${val}</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">${sub}</div>
+      </div>`).join('')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <!-- Contact Form -->
+      <div class="card">
+        <h3 style="margin-bottom:24px"><i class="fas fa-envelope" style="color:var(--accent)"></i> &nbsp;Send Us a Message</h3>
+        <div id="contactAlert"></div>
+        <form id="contactForm" onsubmit="submitContact(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-control" placeholder="Rahul" required/></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-control" placeholder="Sharma" required/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-control" placeholder="rahul@example.com" required/></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX"/></div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-control">
+              <option>Loan Query</option>
+              <option>Fixed Deposit</option>
+              <option>Account Issue</option>
+              <option>EMI Concern</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="5" placeholder="Write your message here..." required style="resize:vertical"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="contactBtn">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Office Info + Map placeholder -->
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <h3 style="margin-bottom:20px"><i class="fas fa-building" style="color:var(--accent)"></i> &nbsp;Our Offices</h3>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            ${[
+              ['Head Office – Mumbai','Nariman Point, Mumbai, Maharashtra – 400021','Mon–Sat: 9:00 AM – 6:00 PM'],
+              ['Branch – Delhi','Connaught Place, New Delhi – 110001','Mon–Sat: 9:00 AM – 6:00 PM'],
+              ['Branch – Bengaluru','MG Road, Bengaluru – 560001','Mon–Sat: 9:30 AM – 6:30 PM'],
+              ['Branch – Pune','FC Road, Pune – 411016','Mon–Sat: 9:00 AM – 6:00 PM'],
+            ].map(([name,addr,hours])=>`
+            <div style="padding:16px;background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid var(--accent)">
+              <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">${name}</div>
+              <div style="font-size:0.82rem;color:var(--text-muted)">${addr}</div>
+              <div style="font-size:0.78rem;color:var(--accent);margin-top:4px"><i class="fas fa-clock"></i> ${hours}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="card" style="height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(36,86,164,0.1);border-color:rgba(36,86,164,0.3)">
+          <div style="font-size:3rem">🗺️</div>
+          <div style="font-weight:600">Find Nearest Branch</div>
+          <div style="font-size:0.82rem;color:var(--text-muted)">200+ branches across India</div>
+          <button class="btn btn-outline btn-sm" onclick="alert('Branch locator coming soon!')"><i class="fas fa-map-marker-alt"></i> Locate Branch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:rgba(255,255,255,0.01)">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    <div style="max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+      ${[
+        ['How long does loan approval take?','Our AI-powered system provides preliminary decisions within minutes. Final approval and disbursal typically happens within 24–48 business hours.'],
+        ['What documents are required for a loan?','For salaried: PAN, Aadhaar, last 3 months salary slips, bank statements. For self-employed: PAN, Aadhaar, ITR for 2 years, GST certificates.'],
+        ['Is there a prepayment penalty?','No prepayment penalty after 6 EMIs. For loans closed before 6 months, a nominal 2% prepayment charge applies.'],
+        ['How is my credit score calculated?','We use CIBIL score along with our proprietary credit model that considers income stability, debt-to-income ratio, and repayment history.'],
+        ['Can I check my loan application status?','Yes! Log in to your customer portal to track real-time status of your loan application, upload documents, and receive updates.']
+      ].map(([q,a],i)=>`
+      <div class="card" style="cursor:pointer" onclick="toggleFAQ(${i})">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-weight:600;font-size:0.95rem">${q}</div>
+          <i class="fas fa-chevron-down" id="faqIcon${i}" style="color:var(--accent);transition:var(--transition)"></i>
+        </div>
+        <div id="faqAns${i}" style="display:none;margin-top:12px;font-size:0.88rem;color:var(--text-secondary)">${a}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-bottom" style="justify-content:center"><p>© 2024 CK Finance Ltd. All rights reserved.</p></div></div></footer>
+<script src="js/main.js"></script>
+<script>
+function toggleFAQ(i) {
+  const ans=document.getElementById('faqAns'+i);
+  const icon=document.getElementById('faqIcon'+i);
+  const open=ans.style.display==='none';
+  ans.style.display=open?'block':'none';
+  icon.style.transform=open?'rotate(180deg)':'';
+}
+function submitContact(e) {
+  e.preventDefault();
+  const btn=document.getElementById('contactBtn');
+  btn.innerHTML='<div class="spinner" style="width:16px;height:16px;border-width:2px"></div> Sending...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('contactAlert').innerHTML='<div class="alert alert-success"><i class="fas fa-check-circle"></i> Message sent successfully! Our team will get back to you within 4 hours.</div>';
+    document.getElementById('contactForm').reset();
+    btn.innerHTML='<i class="fas fa-paper-plane"></i> Send Message';
+    btn.disabled=false;
+  },1500);
+}
+</script>
+</body>
+</html>

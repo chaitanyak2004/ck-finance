@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>About Us – CK Finance</title>
+  <meta name="description" content="Learn about CK Finance – India's trusted NBFC with 15 years of financial excellence."/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">CK</div><div class="nav-logo-text">CK <span>Finance</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="investor.html">Investor Relations</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="login.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content container">
+    <div class="badge badge-gold" style="margin-bottom:16px">Est. 2009 | 15 Years of Excellence</div>
+    <h1 class="page-hero-title">About <span class="gradient-text">CK Finance</span></h1>
+    <p style="max-width:600px;margin:0 auto;color:var(--text-secondary);font-size:1.05rem">India's most trusted Non-Banking Financial Company, empowering millions to achieve their financial dreams.</p>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <div class="card" style="background:linear-gradient(135deg,rgba(36,86,164,0.2),rgba(36,86,164,0.05));border-color:rgba(36,86,164,0.3)">
+        <div style="font-size:2.5rem;margin-bottom:16px">🎯</div>
+        <h3 style="margin-bottom:12px;color:var(--accent)">Our Mission</h3>
+        <p>To democratise financial services in India by providing accessible, transparent, and affordable lending solutions to every Indian household and business, regardless of their economic background.</p>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,rgba(244,160,36,0.1),rgba(244,160,36,0.03));border-color:rgba(244,160,36,0.3)">
+        <div style="font-size:2.5rem;margin-bottom:16px">🔭</div>
+        <h3 style="margin-bottom:12px;color:var(--accent)">Our Vision</h3>
+        <p>To become India's largest and most trusted NBFC by 2030 — a financial partner that millions of Indians rely on for their most important life decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Story -->
+<section class="section" style="background:rgba(255,255,255,0.01)">
+  <div class="container">
+    <h2 class="section-title">Our <span class="gradient-text">Story</span></h2>
+    <p class="section-subtitle">From a small lending desk to a pan-India financial powerhouse</p>
+    <div style="max-width:800px;margin:0 auto">
+      <div style="display:flex;flex-direction:column;gap:0">
+        ${[
+          ['2009','Founded in Mumbai','CK Finance was founded with ₹10 Crore seed capital and a vision to make credit accessible to all Indians.'],
+          ['2012','First 1000 Customers','Crossed the milestone of 1,000 satisfied customers and expanded to Pune, Bangalore, and Hyderabad.'],
+          ['2015','Digital Transformation','Launched our online portal, enabling customers to apply for loans from the comfort of their homes.'],
+          ['2018','₹1000 Crore AUM','Crossed ₹1,000 Crore in Assets Under Management and expanded to 100+ cities.'],
+          ['2021','RBI Category B NBFC','Elevated to RBI Category B NBFC status – a testament to our compliance and financial health.'],
+          ['2024','5 Lakh+ Customers','Celebrating 15 years with over 5 lakh satisfied customers and ₹5,000 Crore in disbursals.']
+        ].map(([year,title,desc],i)=>`
+        <div style="display:flex;gap:24px;padding:24px 0;border-left:2px solid ${i%2===0?'var(--accent)':'var(--primary-light)'};margin-left:20px;padding-left:32px;position:relative">
+          <div style="position:absolute;left:-10px;top:28px;width:20px;height:20px;border-radius:50%;background:${i%2===0?'var(--accent)':'var(--primary-light)'};display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:#fff">●</div>
+          <div>
+            <div class="badge badge-gold" style="margin-bottom:8px">${year}</div>
+            <h3 style="margin-bottom:8px;font-size:1.1rem">${title}</h3>
+            <p style="font-size:0.9rem">${desc}</p>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Leadership <span class="gradient-text">Team</span></h2>
+    <p class="section-subtitle">Experienced professionals guiding CK Finance towards excellence</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+      ${[
+        ['CK','Chandrashekhar Kulkarni','Founder & CEO','25+ years in banking and NBFC sector. Ex-SBI VP.'],
+        ['RS','Rajesh Sharma','Chief Financial Officer','CA with 20 years in financial management. Ex-HDFC.'],
+        ['PM','Priya Mehta','Head of Credit Risk','Credit risk expert with 15 years at ICICI Bank.'],
+        ['AV','Anil Verma','Head of Technology','IIT Bombay grad. Led digital transformation at Bajaj Finance.']
+      ].map(([init,name,role,bio])=>`
+      <div class="card" style="text-align:center">
+        <div style="width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--primary-light),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:#fff;margin:0 auto 16px">${init}</div>
+        <h3 style="font-size:1.05rem;margin-bottom:4px">${name}</h3>
+        <div style="color:var(--accent);font-size:0.82rem;margin-bottom:10px;font-weight:600">${role}</div>
+        <p style="font-size:0.85rem">${bio}</p>
+      </div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" style="background:rgba(255,255,255,0.01)">
+  <div class="container">
+    <h2 class="section-title">Our <span class="gradient-text">Core Values</span></h2>
+    <div class="features-grid">
+      ${[
+        ['🤝','Integrity','We operate with complete transparency. No hidden charges, no surprises.'],
+        ['⚡','Speed','Your time is valuable. We ensure fast decisions and quick disbursals.'],
+        ['🔒','Security','Your data and money are protected with bank-grade security protocols.'],
+        ['💡','Innovation','We constantly innovate to make financial services simpler and better.'],
+        ['🌍','Inclusion','We believe everyone deserves access to quality financial services.'],
+        ['🏆','Excellence','We hold ourselves to the highest standards in everything we do.']
+      ].map(([icon,title,desc])=>`
+      <div class="card feature-card">
+        <div class="feature-icon" style="background:rgba(244,160,36,0.1);color:var(--accent)">${icon}</div>
+        <h3 class="feature-title">${title}</h3>
+        <p>${desc}</p>
+      </div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;flex-direction:column;gap:8px;text-align:center">
+      <p>© 2024 CK Finance Ltd. All rights reserved. | <a href="index.html" style="color:var(--accent)">CKFinance.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
